@@ -17,6 +17,9 @@ EVENT_METHODS = {'pokemon-ranger', 'colosseum-bonus-disc-jpn', 'colosseum-bonus-
 GUARANTEED = {'gift', 'gift-egg', 'static', 'roaming-grass', 'roaming-water', 'npc-trade', 'squirt-bottle',
               'pokeflute', 'wailmer-pail'} | EVENT_METHODS
 ONE_TIME = {'gift', 'gift-egg', 'static', 'npc-trade', 'squirt-bottle', 'pokeflute', 'wailmer-pail'} | EVENT_METHODS
+# English area names PokéAPI got wrong. PokeAPI/pokeapi#1696 filed Nacrene City's new area under 1665
+# (Olivine City Gym), so the gym got two English names and 1666 got none.
+AREA_PROSE_FIX = {'1665': 'Olivine City Gym', '1666': "Nacrene City (Dye's House)"}
 TIME_PERIODS = {'time-morning': 'm', 'time-day': 'd', 'time-night': 'n'}
 TIME_GROUP, SEASON_GROUP = '2', '6'
 PLATE_FOR_TYPE = {'fighting': 'fist-plate', 'flying': 'sky-plate', 'poison': 'toxic-plate', 'ground': 'earth-plate',
@@ -52,6 +55,7 @@ class Shared:
         self.areas = api.by_id('location_areas')
         self.area_prose = {r['location_area_id']: r['name'] for r in api.rows('location_area_prose')
                            if r['local_language_id'] == EN}
+        self.area_prose.update(AREA_PROSE_FIX)
         self.vg_order = {r['id']: int(r['order']) for r in api.rows('version_groups')}
         self.slots = api.by_id('encounter_slots')
         self.methods = {r['id']: r['identifier'] for r in api.rows('encounter_methods')}

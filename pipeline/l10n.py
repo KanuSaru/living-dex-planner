@@ -168,6 +168,7 @@ SUB_ES = {
     "Bill's house": 'Casa de Bill', 'Blackthorn City entrance': 'Entrada de Ciudad Endrino',
     'Cianwood City': 'Ciudad Orquídea', 'Groudon’s room': 'Sala de Groudon', 'Kyogre’s room': 'Sala de Kyogre',
     'Rayquaza’s room': 'Sala de Rayquaza', 'Heatran Chamber': 'Cámara de Heatran', 'Island House': 'Casa de la isla',
+    "Dye's House": 'Casa de entrenadores',  # WikiDex, Ciudad Esmalte: the trade is upstairs
     "Kirk's house": 'Casa de Kirk', 'Lower Cave': 'Cueva inferior', 'Upper Cave': 'Cueva superior',
     'Northwest House': 'Casa del noroeste', 'Poke Mart': 'Tienda Pokémon', 'Pokemon Center': 'Centro Pokémon',
     'Violet City entrance': 'Entrada de Ciudad Malva',
