@@ -39,7 +39,6 @@ const en = {
   'cond.story.beat-elite-four-round-two': 'After beating the Elite Four a second time',
   'region.hoenn': 'Hoenn', 'region.kanto3': 'Kanto',
 
-  'app.lede': 'Every encounter, level and evolution in Pokémon {game}, from PokéAPI, ordered into the quickest route to one of each Pokémon in your boxes.',
   'progress.boxed': 'boxed',
   'progress.possible': '{n} possible in {game} alone',
   'progress.possibleWith': '{n} possible with your games',
@@ -248,7 +247,6 @@ const en = {
   'form.default': 'Normal form',
 
   // all generations
-  'app.lede.home': 'Your Pokémon HOME living dex: every species, planned from the games you own and moved along the real transfer chain.',
   'region.kanto1': 'Kanto',
   'region.johto2': 'Johto',
   'region.unova': 'Unova',
@@ -333,6 +331,21 @@ const en = {
   'form.gracidea.unova': 'Use the Gracidea on an event Shaymin during the day. Shaymin turns back when deposited in the PC.',
   'form.meteorite.nacrene': 'Touch the meteorite in the Nacrene Museum with the event Deoxys in your party',
   'form.trade-in.b2w2': 'Trade it from Black 2 or White 2',
+  // phone layout, dialogs, undo, box navigation, short intros
+  'skip': 'Skip to content', 'nav.label': 'Sections', 'detail.label': 'Pokémon details',
+  'about.short': 'About', 'about.link': 'About and FAQ', 'about.title': 'About Living Dex Planner',
+  'prefs.button': 'Settings', 'prefs.title': 'Settings', 'prefs.done': 'Done', 'prefs.sync.note': 'Copy your progress to another device, or load it from one.',
+  'toast.boxed': '{name} boxed', 'toast.unboxed': '{name} removed from your boxes', 'toast.undo': 'Undo', 'toast.undone': 'Undone',
+  'toast.boxAll': '{box}: {n} marked as boxed', 'toast.boxClear': '{box}: {n} removed',
+  'boxes.markAll': 'Mark all', 'boxes.clear': 'Clear', 'boxes.prev': 'Previous box', 'boxes.next': 'Next box',
+  'boxes.jump': 'Jump to a box', 'boxes.chip': '{box}: {a} of {b}', 'boxes.options': 'Box options', 'boxes.keys': 'Arrow keys move between slots; Page Up and Page Down change box.',
+  'dex.show.label': 'Show', 'dex.show.all': 'All', 'dex.show.missing': 'Missing', 'dex.show.boxed': 'Boxed',
+  'plan.setup.edit': 'Edit', 'plan.setup.none': 'Set your starter and where you are',
+  'lede.more': 'More', 'lede.less': 'Less',
+  'plan.lede.short': 'Your quickest route to one of each Pokémon, grouped by place in story order.',
+  'boxes.lede.short': 'Your PC boxes in dex order, {size} per box.',
+  'forms.lede.short': 'Alternate forms for a form dex.',
+  'areas.lede.short': 'Every place with wild or gift Pokémon, and what you still need there.',
 };
 
 const es = {
@@ -374,7 +387,6 @@ const es = {
   'cond.story.beat-elite-four-round-two': 'Tras vencer al Alto Mando por segunda vez',
   'region.hoenn': 'Hoenn', 'region.kanto3': 'Kanto',
 
-  'app.lede': 'Todos los encuentros, niveles y evoluciones de Pokémon {game}, con datos de PokéAPI, ordenados en la ruta más rápida para tener uno de cada Pokémon en tus cajas.',
   'progress.boxed': 'en tus cajas',
   'progress.possible': '{n} posibles solo con {game}',
   'progress.possibleWith': '{n} posibles con tus juegos',
@@ -583,7 +595,6 @@ const es = {
   'form.default': 'Forma normal',
 
   // all generations
-  'app.lede.home': 'Tu Living Dex en Pokémon HOME: todas las especies, planificadas desde los juegos que tienes y movidas por la cadena real de transferencias.',
   'region.kanto1': 'Kanto',
   'region.johto2': 'Johto',
   'region.unova': 'Teselia',
@@ -668,6 +679,21 @@ const es = {
   'form.gracidea.unova': 'Usa la Gracídea en un Shaymin de evento de día. Shaymin vuelve a su forma al dejarlo en el PC.',
   'form.meteorite.nacrene': 'Toca el meteorito del Museo de Esmalte con el Deoxys de evento en tu equipo',
   'form.trade-in.b2w2': 'Intercámbialo desde Negro 2 o Blanco 2',
+  // diseño de móvil, diálogos, deshacer, navegación de cajas, introducciones cortas
+  'skip': 'Saltar al contenido', 'nav.label': 'Secciones', 'detail.label': 'Detalles del Pokémon',
+  'about.short': 'Acerca de', 'about.link': 'Acerca de y preguntas', 'about.title': 'Sobre Living Dex Planner',
+  'prefs.button': 'Ajustes', 'prefs.title': 'Ajustes', 'prefs.done': 'Listo', 'prefs.sync.note': 'Copia tu progreso a otro dispositivo, o cárgalo desde otro.',
+  'toast.boxed': '{name} guardado en tus cajas', 'toast.unboxed': '{name} quitado de tus cajas', 'toast.undo': 'Deshacer', 'toast.undone': 'Deshecho',
+  'toast.boxAll': '{box}: {n} marcados como guardados', 'toast.boxClear': '{box}: {n} quitados',
+  'boxes.markAll': 'Marcar todos', 'boxes.clear': 'Vaciar', 'boxes.prev': 'Caja anterior', 'boxes.next': 'Caja siguiente',
+  'boxes.jump': 'Ir a una caja', 'boxes.chip': '{box}: {a} de {b}', 'boxes.options': 'Opciones de cajas', 'boxes.keys': 'Las flechas mueven entre casillas; Re Pág y Av Pág cambian de caja.',
+  'dex.show.label': 'Mostrar', 'dex.show.all': 'Todos', 'dex.show.missing': 'Faltan', 'dex.show.boxed': 'Guardados',
+  'plan.setup.edit': 'Editar', 'plan.setup.none': 'Elige tu inicial y dónde estás',
+  'lede.more': 'Más', 'lede.less': 'Menos',
+  'plan.lede.short': 'Tu ruta más rápida para tener uno de cada Pokémon, agrupada por lugar en orden de historia.',
+  'boxes.lede.short': 'Tus cajas del PC en orden de Pokédex, {size} por caja.',
+  'forms.lede.short': 'Formas alternativas para una Pokédex de formas.',
+  'areas.lede.short': 'Todos los lugares con Pokémon salvajes o de regalo, y lo que aún te falta ahí.',
 };
 
 export const STRINGS = { en, es };

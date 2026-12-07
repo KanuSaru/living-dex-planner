@@ -29,6 +29,10 @@ A living dex planner for every Pokémon game from **Red and Blue to Black 2 and 
 | `pipeline/build_single.py`, `pipeline/bundle.py` | One self-contained `dist/living-dex.html` with everything inlined |
 | `scripts/availability.mjs` | Runs the planner over every game to fill the "In other games" chips |
 | `src/index.html`, `src/css/app.css` | Page shell and styles |
+| `src/index.html` (head and About section) | The page every address is made from: search and link-preview tags, schema.org structured data and the About section (English and Spanish) that search engines and AI assistants read without running JavaScript |
+| `pipeline/pages.py` | Writes one page per address (`/`, `/es/`, `/about/`, `/es/about/`) with its own language, title, description, canonical, hreflang, preview and FAQ data, and the sitemap |
+| `src/llms.txt`, `src/og.png`, `src/og-es.png` | A plain-text summary for AI assistants, and the 1200 × 630 link-preview images in English and Spanish |
+| `tools/og/` | `og.html` and `make_og.mjs`, which draw both preview images with a local Chromium (no npm packages) |
 | `src/js/planner.js` | Planner logic (pure, no DOM): best route, plan groups, catch-right-now, forms |
 | `src/js/text.js`, `src/js/i18n.js` | Sentences and interface strings in English and Spanish |
 | `src/js/store.js`, `src/js/progress-code.js` | Saved state and sync codes |
@@ -39,7 +43,7 @@ A living dex planner for every Pokémon game from **Red and Blue to Black 2 and 
 
 ## Build and test
 
-Needs git, Python 3 with Pillow (`pip install pillow`) and Node 20 or newer. There are no npm packages to install.
+Needs git, Python 3 with Pillow (`pip install pillow`) and Node 22 or newer. There are no npm packages to install.
 
 ```bash
 ./build.sh            # fetch data, build, validate, test, assemble site/ and dist/
@@ -52,6 +56,10 @@ python3 -m http.server -d site 8000   # preview at http://localhost:8000
 ## Deploy
 
 The included GitHub Actions workflow builds, tests and publishes to GitHub Pages on every push to `main`, and once a month. Pull requests only build and test. In the repository, **Settings → Pages → Source** must be **GitHub Actions**.
+
+The site lives at https://dex.erickdonado.com/ (English) and https://dex.erickdonado.com/es/ (Spanish), with About at `/about/` and `/es/about/`. The app moves between these without reloading, and someone who picked Spanish is taken from `/` to `/es/`. The build also writes `robots.txt` and `sitemap.xml` for that address; set `SITE_URL` to build for another one, and change the absolute addresses in `src/index.html` and `src/llms.txt` to match.
+
+To redraw the link-preview image after a design change, run `./build.sh` once (for the sprites), then `node tools/og/make_og.mjs` (needs internet for the fonts) and commit `src/og.png` and `src/og-es.png`. Link previews are cached by each app: check a new one with the platforms' preview debuggers.
 
 ## Notes
 

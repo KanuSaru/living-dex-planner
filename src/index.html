@@ -3,35 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Living Dex Planner</title>
-<meta name="description" content="Plan a living dex in any Pokémon game from Red and Blue to Black 2 and White 2, or in Pokémon HOME: every route, level, encounter rate, evolution and form, ordered into the quickest catch route across the games you own.">
-<meta property="og:title" content="Living Dex Planner">
-<meta property="og:description" content="Every route, level, encounter rate, evolution and form in the Pokémon games from Gen 1 to Gen 5, ordered into the quickest living dex route, with trades, Pal Park, Poké Transfer and Pokémon HOME.">
+<title>Living Dex Planner: Pokémon Gen 1 to 5 and HOME</title>
+<meta name="description" content="Plan a living dex in any Pokémon game from Red and Blue to Black 2 and White 2, or Pokémon HOME: every encounter, evolution and form, in the quickest route.">
+<link rel="canonical" href="https://dex.erickdonado.com/">
+<link rel="alternate" hreflang="en" href="https://dex.erickdonado.com/">
+<link rel="alternate" hreflang="es" href="https://dex.erickdonado.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://dex.erickdonado.com/">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://dex.erickdonado.com/llms.txt">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Erick Donado">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e7e9ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13121b" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Living Dex Planner">
+<meta property="og:title" content="Living Dex Planner">
+<meta property="og:description" content="One of every Pokémon in your boxes, planned across the games you own: Red and Blue to Black 2 and White 2, and Pokémon HOME. Free, in English and Spanish.">
+<meta property="og:url" content="https://dex.erickdonado.com/">
+<meta property="og:image" content="https://dex.erickdonado.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Living Dex Planner: a Pokémon HOME style PC box with the first 30 Pokémon, 20 of them boxed">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Living Dex Planner">
+<meta name="twitter:description" content="One of every Pokémon in your boxes, planned across the games you own, from Red and Blue to Black 2 and White 2, and Pokémon HOME.">
+<meta name="twitter:image" content="https://dex.erickdonado.com/og.png">
+<meta name="twitter:image:alt" content="Living Dex Planner: a Pokémon HOME style PC box with the first 30 Pokémon, 20 of them boxed">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1a1c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://dex.erickdonado.com/#website",
+   "url": "https://dex.erickdonado.com/",
+   "name": "Living Dex Planner",
+   "inLanguage": [
+    "en",
+    "es"
+   ],
+   "author": {
+    "@id": "https://erickdonado.com/#person"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://dex.erickdonado.com/#app",
+   "name": "Living Dex Planner",
+   "url": "https://dex.erickdonado.com/",
+   "description": "A free web app that plans a living dex, one of every Pokémon in your boxes, in any main Pokémon game from Red and Blue to Black 2 and White 2, or in Pokémon HOME, picking the earliest way to catch, evolve or breed each one across the games you own.",
+   "applicationCategory": "GameApplication",
+   "applicationSubCategory": "Pokémon living dex planner",
+   "operatingSystem": "Any (web browser); installable as an app",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": [
+    "en",
+    "es"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://dex.erickdonado.com/og.png",
+   "screenshot": "https://dex.erickdonado.com/og.png",
+   "featureList": [
+    "Route plan: catches grouped by place in story order, with how many copies to catch (\"×3\" means catch three and evolve the extras).",
+    "Where you are: pick your badge count to see what you can get now; field moves and key items are ticked for you.",
+    "Catch right now: what you can catch at this moment, from your device clock and each game's morning, day, night and seasons.",
+    "PC boxes: every Pokémon's box, row and column in dex order, with each generation's box size.",
+    "Your other games: trades, the Time Capsule, Pal Park, Poké Transfer and Pokémon HOME, planned step by step.",
+    "Pokédex, forms and places: every encounter with levels and rates, every evolution family and every alternate form."
+   ],
+   "about": [
+    {
+     "@type": "VideoGameSeries",
+     "name": "Pokémon"
+    }
+   ],
+   "isBasedOn": {
+    "@type": "Dataset",
+    "name": "PokéAPI",
+    "url": "https://pokeapi.co/"
+   },
+   "codeRepository": "https://github.com/KanuSaru/living-dex-planner",
+   "author": {
+    "@id": "https://erickdonado.com/#person"
+   },
+   "isPartOf": {
+    "@id": "https://dex.erickdonado.com/#website"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://erickdonado.com/#person",
+   "name": "Erick Donado",
+   "alternateName": "Kanu",
+   "url": "https://erickdonado.com/"
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<header class="top"><div class="top-in" id="top-in"><div class="brand"><div class="brand-text"><h1>Living Dex <span>Planner</span></h1></div></div></div></header>
+<a class="skip" id="skip" href="#tabs-body">Skip to content</a>
+<header class="top"><div class="top-in" id="top-in"><div class="brand"><img class="logo" src="icons/icon.svg" alt="" width="36" height="36"><h1>Living Dex Planner</h1></div></div></header>
+<nav class="navbar" id="nav" aria-label="Sections"></nav>
 <div class="wrap" id="wrap">
-  <main id="tabs-body"><div class="empty">Loading…</div></main>
+  <main id="tabs-body" tabindex="-1"><div class="empty loading">Loading…</div></main>
   <aside class="detail" id="detail" aria-label="Pokémon details"></aside>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sync" hidden></div>
 <div class="sheet" id="games" hidden></div>
+<div class="sheet" id="prefs" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<section class="about" id="about" aria-labelledby="about-en">
+    <div class="about-in" lang="en" data-block-lang="en">
+    <a class="btn small about-back" href="./" data-action="about-close">‹ Back to the planner</a>
+    <h2 id="about-en" tabindex="-1">About Living Dex Planner</h2>
+    <p class="about-lede">Living Dex Planner is a free web app for planning a living dex, one of every Pokémon in your PC boxes, in any main Pokémon game from Red and Blue to Black 2 and White 2, or in Pokémon HOME. It reads every encounter in PokéAPI and picks the earliest way to get each Pokémon: catch it, evolve it or breed it.</p>
+    <div class="about-cols">
+    <section><h3>What it does</h3><ul class="about-feats"><li><b>Route plan:</b> catches grouped by place in story order, with how many copies to catch (&quot;×3&quot; means catch three and evolve the extras).</li><li><b>Where you are:</b> pick your badge count to see what you can get now; field moves and key items are ticked for you.</li><li><b>Catch right now:</b> what you can catch at this moment, from your device clock and each game&#x27;s morning, day, night and seasons.</li><li><b>PC boxes:</b> every Pokémon&#x27;s box, row and column in dex order, with each generation&#x27;s box size.</li><li><b>Your other games:</b> trades, the Time Capsule, Pal Park, Poké Transfer and Pokémon HOME, planned step by step.</li><li><b>Pokédex, forms and places:</b> every encounter with levels and rates, every evolution family and every alternate form.</li></ul></section>
+    <section><h3>Games it covers</h3><dl class="about-games"><dt>Gen 1</dt><dd>Red, Blue, Yellow</dd><dt>Gen 2</dt><dd>Gold, Silver, Crystal</dd><dt>Gen 3</dt><dd>Ruby, Sapphire, Emerald, FireRed, LeafGreen</dd><dt>Gen 4</dt><dd>Diamond, Pearl, Platinum, HeartGold, SoulSilver</dd><dt>Gen 5</dt><dd>Black, White, Black 2, White 2</dd><dt>HOME</dt><dd>Pokémon HOME: a full National Dex of 1,025 species</dd></dl></section>
+    </div>
+    <h3>Questions</h3><div class="faq"><details><summary>What is a living dex?</summary><p>A living dex is one of every Pokémon kept in your boxes at the same time, not just registered in the Pokédex. Evolving a Pokémon uses up the earlier stage, so you need extra copies: to keep Bulbasaur, Ivysaur and Venusaur, you catch three Bulbasaur and evolve two of them.</p></details><details><summary>How does the planner choose the route?</summary><p>For each Pokémon it compares every way to get it in your game: wild encounters, gifts, in-game trades, evolution and breeding. It picks the one available earliest in the story, measured in gym badges, and groups the catches by place so you can clear an area in one visit.</p></details><details><summary>What if a Pokémon isn&#x27;t in my game?</summary><p>Tick the other games you own under My games. The planner gets those Pokémon there and moves them the way the games allow: trades within a generation, the Time Capsule between Gen 1 and Gen 2, Pal Park from Gen 3 to Gen 4, Poké Transfer from Gen 4 to Gen 5, and Poké Transporter and Pokémon Bank to Pokémon HOME.</p></details><details><summary>Which games does it cover?</summary><p>Any main game from Gen 1 to Gen 5 can be your main game: Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2 and White 2. You can also plan a full National Dex of 1,025 species in Pokémon HOME. Games from X and Y onward aren&#x27;t planned yet, so in HOME the species from #650 on are listed as not obtainable with your games.</p></details><details><summary>Does it track alternate forms?</summary><p>Yes. The Forms tab covers Unown, Burmy and Wormadam cloaks, Shellos and Gastrodon seas, Rotom, Giratina, Shaymin, Deoxys, Arceus, Spiky-eared Pichu, Basculin, Deerling and Sawsbuck, the Forces of Nature, Kyurem, Keldeo and Genesect, with how to get each form in your game.</p></details><details><summary>Where is my progress saved?</summary><p>In your browser only; nothing is sent to a server. To use another device, copy your sync code or link, or save it as a file. Once loaded, the site works offline and can be installed as an app.</p></details><details><summary>Is it free? Is it official?</summary><p>It&#x27;s free and unofficial: a non-commercial fan project, with data from PokéAPI and sprites from PokeAPI/sprites. Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc.</p></details></div>
+    </div>
+    <div class="about-in" lang="es" data-block-lang="es" hidden>
+    <a class="btn small about-back" href="es/" data-action="about-close">‹ Volver al planificador</a>
+    <h2 id="about-es" tabindex="-1">Sobre Living Dex Planner</h2>
+    <p class="about-lede">Living Dex Planner es una aplicación web gratuita para planificar una Living Dex, uno de cada Pokémon en tus cajas del PC, en cualquier juego principal de Pokémon desde Rojo y Azul hasta Negro 2 y Blanco 2, o en Pokémon HOME. Lee todos los encuentros de PokéAPI y elige la forma más temprana de conseguir cada Pokémon: capturarlo, evolucionarlo o criarlo.</p>
+    <div class="about-cols">
+    <section><h3>Qué hace</h3><ul class="about-feats"><li><b>Plan de ruta:</b> capturas agrupadas por lugar en orden de historia, con cuántas copias capturar (&quot;×3&quot; significa capturar tres y evolucionar las demás).</li><li><b>Dónde estás:</b> elige tus medallas para ver lo que puedes conseguir ya; las MO y los objetos clave se marcan solos.</li><li><b>Captura ahora:</b> lo que puedes capturar en este momento, según el reloj de tu dispositivo y la mañana, el día, la noche y las estaciones de cada juego.</li><li><b>Cajas del PC:</b> la caja, la fila y la columna de cada Pokémon en orden de Pokédex, con el tamaño de caja de cada generación.</li><li><b>Tus otros juegos:</b> intercambios, la Cápsula del Tiempo, el Parque Compi, Pokétransfer y Pokémon HOME, planificados paso a paso.</li><li><b>Pokédex, formas y lugares:</b> cada encuentro con niveles y probabilidades, cada familia evolutiva y cada forma alternativa.</li></ul></section>
+    <section><h3>Juegos incluidos</h3><dl class="about-games"><dt>1.ª gen.</dt><dd>Rojo, Azul, Amarillo</dd><dt>2.ª gen.</dt><dd>Oro, Plata, Cristal</dd><dt>3.ª gen.</dt><dd>Rubí, Zafiro, Esmeralda, Rojo Fuego, Verde Hoja</dd><dt>4.ª gen.</dt><dd>Diamante, Perla, Platino, Oro HeartGold, Plata SoulSilver</dd><dt>5.ª gen.</dt><dd>Negro, Blanco, Negro 2, Blanco 2</dd><dt>HOME</dt><dd>Pokémon HOME: una Pokédex Nacional completa de 1025 especies</dd></dl></section>
+    </div>
+    <h3>Preguntas</h3><div class="faq"><details><summary>¿Qué es una Living Dex?</summary><p>Una Living Dex es tener uno de cada Pokémon en tus cajas a la vez, no solo registrado en la Pokédex. Al evolucionar un Pokémon pierdes la fase anterior, así que necesitas copias de más: para tener a Bulbasaur, Ivysaur y Venusaur, capturas tres Bulbasaur y evolucionas dos.</p></details><details><summary>¿Cómo elige la ruta el planificador?</summary><p>Para cada Pokémon compara todas las formas de conseguirlo en tu juego: encuentros salvajes, regalos, intercambios dentro del juego, evolución y crianza. Elige la que llega antes en la historia, medida en medallas, y agrupa las capturas por lugar para que completes cada zona en una sola visita.</p></details><details><summary>¿Y si un Pokémon no está en mi juego?</summary><p>Marca en Mis juegos los demás juegos que tienes. El planificador consigue esos Pokémon allí y los mueve como lo permiten los juegos: intercambios dentro de una generación, la Cápsula del Tiempo entre la 1.ª y la 2.ª generación, el Parque Compi de la 3.ª a la 4.ª, Pokétransfer de la 4.ª a la 5.ª, y Poké Transporter y Pokémon Bank hasta Pokémon HOME.</p></details><details><summary>¿Qué juegos incluye?</summary><p>Cualquier juego principal de la 1.ª a la 5.ª generación puede ser tu juego principal: Rojo, Azul, Amarillo, Oro, Plata, Cristal, Rubí, Zafiro, Esmeralda, Rojo Fuego, Verde Hoja, Diamante, Perla, Platino, Oro HeartGold, Plata SoulSilver, Negro, Blanco, Negro 2 y Blanco 2. También puedes planificar una Pokédex Nacional completa de 1025 especies en Pokémon HOME. Los juegos desde X e Y aún no se planifican, así que en HOME las especies desde el n.º 650 aparecen como no obtenibles con tus juegos.</p></details><details><summary>¿Registra las formas alternativas?</summary><p>Sí. La pestaña Formas incluye a Unown, los mantos de Burmy y Wormadam, los mares de Shellos y Gastrodon, Rotom, Giratina, Shaymin, Deoxys, Arceus, Pichu Picoreja, Basculin, Deerling y Sawsbuck, las Fuerzas de la Naturaleza, Kyurem, Keldeo y Genesect, con cómo conseguir cada forma en tu juego.</p></details><details><summary>¿Dónde se guarda mi progreso?</summary><p>Solo en tu navegador; no se envía nada a ningún servidor. Para usar otro dispositivo, copia tu código o enlace de sincronización, o guárdalo como archivo. Una vez cargado, el sitio funciona sin conexión y se puede instalar como aplicación.</p></details><details><summary>¿Es gratis? ¿Es oficial?</summary><p>Es gratis y no oficial: un proyecto de fans sin ánimo de lucro, con datos de PokéAPI y sprites de PokeAPI/sprites. Pokémon es una marca de Nintendo, Creatures Inc. y GAME FREAK inc.</p></details></div>
+    </div>
+  </section>
 <footer class="foot">
+  <div lang="en" data-block-lang="en">
   <p>Data from <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a> · sprites from <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI/sprites</a> · Spanish place names from <a href="https://www.wikidex.net/" target="_blank" rel="noopener">WikiDex</a>. Story stages are estimates, and some encounter data in PokéAPI may be incomplete.</p>
   <p>Unofficial fan project. Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.</p>
+  </div>
+  <div lang="es" data-block-lang="es" hidden>
+  <p>Datos de <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a> · sprites de <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI/sprites</a> · nombres de lugares en español de <a href="https://www.wikidex.net/" target="_blank" rel="noopener">WikiDex</a>. Las etapas de la historia son estimaciones, y algunos datos de encuentros de PokéAPI pueden estar incompletos.</p>
+  <p>Proyecto de fans no oficial. Pokémon y los nombres de los personajes de Pokémon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc.</p>
+  </div>
 </footer>
-<noscript><p class="empty">This planner needs JavaScript.</p></noscript>
+<noscript><p class="empty">This planner needs JavaScript. The section above explains what it does.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

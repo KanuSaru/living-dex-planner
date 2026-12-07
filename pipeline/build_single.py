@@ -62,6 +62,7 @@ def main(argv):
     # drop the website-only links (manifest, icons, external css/js) and inline instead
     html = re.sub(r'\s*<link rel="(manifest|apple-touch-icon)"[^>]*>', '', html)
     html = re.sub(r'<link rel="icon"[^>]*>', f'<link rel="icon" href="{icon}">', html)
+    html = html.replace('src="icons/icon.svg"', f'src="{icon}"')  # the logo in the app bar
     html = html.replace('<link rel="stylesheet" href="css/app.css">', f'<style>\n{css}\n</style>')
     html = html.replace('<script type="module" src="js/app.js"></script>', '\n'.join(embeds) + f'\n<script>\n{js}\n</script>')
     if fragment:

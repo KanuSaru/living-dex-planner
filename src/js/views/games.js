@@ -18,16 +18,18 @@ export function render(index, draft) {
     const checked = type === 'radio' ? isMain : draft.owned.has(g.id) || isMain;
     const disabled = type === 'checkbox' && isMain;
     return `<label class="gcard ${checked ? 'on' : ''} ${disabled ? 'is-main' : ''} ${g.home ? 'home' : ''}">
-      <input type="${type}" name="${type === 'radio' ? 'menu-main' : 'menu-own'}" value="${g.id}" data-action="${type === 'radio' ? 'menu-main' : 'menu-own'}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>
+      <input type="${type}" name="${type === 'radio' ? 'menu-main' : 'menu-own'}" value="${g.id}" data-action="${type === 'radio' ? 'menu-main' : 'menu-own'}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} ${type === 'radio' && isMain ? 'data-autofocus' : ''}>
       <span class="gcard-short">${esc(g.short)}</span><span class="gcard-name">${esc(nameOf(g))}</span>${disabled ? `<small>${t('menu.isMain')}</small>` : ''}</label>`;
   };
   const gens = [...new Set(games.filter((g) => !g.home).map((g) => g.gen))];
   const mainHome = games.filter((g) => g.home);
-  const mains = gens.map((gen) => `<div class="gen-row"><span class="gen-l">${esc(t('gen.long', { n: gen }))}</span><div class="gcards">${games.filter((g) => g.gen === gen).map((g) => card(g, 'radio')).join('')}</div></div>`).join('')
-    + (mainHome.length ? `<div class="gen-row"><span class="gen-l">${esc(t('gen.home'))}</span><div class="gcards">${mainHome.map((g) => card(g, 'radio')).join('')}</div></div>` : '');
+  // each row is a named group, so a screen reader says "Gen 4" before the games in it
+  const row = (key, label, list) => `<div class="gen-row"><span class="gen-l" id="gen-${key}">${esc(label)}</span><div class="gcards" role="group" aria-labelledby="gen-${key}">${list.map((g) => card(g, 'radio')).join('')}</div></div>`;
+  const mains = gens.map((gen) => row(gen, t('gen.long', { n: gen }), games.filter((g) => g.gen === gen))).join('')
+    + (mainHome.length ? row('home', t('gen.home'), mainHome) : '');
   const owned = CONSOLES.map((c) => {
     const list = games.filter((g) => !g.home && c.gens.includes(g.gen));
-    return list.length ? `<p class="note">${t(`menu.${c.key}`)}</p><div class="gcards">${list.map((g) => card(g, 'checkbox')).join('')}</div>` : '';
+    return list.length ? `<p class="note" id="con-${c.key}">${t(`menu.${c.key}`)}</p><div class="gcards" role="group" aria-labelledby="con-${c.key}">${list.map((g) => card(g, 'checkbox')).join('')}</div>` : '';
   }).join('');
   const hw = (key) => `<label class="chk"><input type="checkbox" id="hw-${key}" data-action="menu-hw" data-hw="${key}" ${draft[key] ? 'checked' : ''}> ${t(`menu.hw.${key}`)}</label>`;
   return `<div class="sheet-in wide" role="dialog" aria-modal="true" aria-labelledby="games-title">

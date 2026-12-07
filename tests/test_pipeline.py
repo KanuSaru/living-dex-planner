@@ -1,5 +1,7 @@
 """Checks on the build pipeline and the data it produced. Run: python3 -m unittest discover -s tests"""
 import copy
+import html
+import re
 import json
 import os
 import unittest
@@ -153,6 +155,132 @@ class Bundler(unittest.TestCase):
         self.assertIn("__m['planner.js']", js)
         self.assertNotRegex(js, r'(?m)^\s*(import|export)\s')
         self.assertLess(js.index("__m['i18n.js'] ="), js.index("__m['app.js'] ="))
+
+
+
+class SeoAndPreview(unittest.TestCase):
+    """The four pages, link previews, structured data and crawler files stay correct and in step with the visible page."""
+    SITE = 'https://example.org'
+
+    @classmethod
+    def setUpClass(cls):
+        from pipeline.pages import PAGES, render_page
+        with open(os.path.join(ROOT, 'src', 'index.html'), encoding='utf-8') as f:
+            src = f.read()
+        cls.pages = {path: (lang, about, render_page(src, path, lang, about, cls.SITE)) for path, lang, about in PAGES}
+
+    @staticmethod
+    def meta(page, attr, name):
+        m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)">', page)
+        assert m, name
+        return html.unescape(m.group(1))
+
+    @staticmethod
+    def ld(page):
+        return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))['@graph']
+
+    def test_each_page_names_its_address_language_and_other_version(self):
+        for path, (lang, about, page) in self.pages.items():
+            with self.subTest(path=path):
+                url = f'{self.SITE}/{path}'
+                self.assertIn(f'<html lang="{lang}"', page)
+                self.assertIn(f'<link rel="canonical" href="{url}">', page)
+                self.assertEqual(self.meta(page, 'property', 'og:url'), url)
+                en = f'{self.SITE}/' + ('about/' if about else '')
+                es = f'{self.SITE}/es/' + ('about/' if about else '')
+                self.assertIn(f'hreflang="en" href="{en}"', page)
+                self.assertIn(f'hreflang="es" href="{es}"', page)
+                self.assertIn(f'hreflang="x-default" href="{en}"', page)
+                # pages in a folder resolve css/, js/ and data/ against the root
+                self.assertEqual('<base href="' in page, bool(path))
+                if path:
+                    self.assertIn(f'<base href="{"../" * path.count("/")}">', page)
+                # this page's language is the one shown in the About section and the footer
+                self.assertRegex(page, rf'<div class="about-in" lang="{lang}" data-block-lang="{lang}">')
+                self.assertNotRegex(page, rf'data-block-lang="{lang}" hidden')
+                self.assertEqual('class="about shown"' in page, about)
+
+    def test_preview_images_are_absolute_and_1200_by_630(self):
+        for path, (lang, _, page) in self.pages.items():
+            name = 'og-es.png' if lang == 'es' else 'og.png'
+            for attr, key in (('property', 'og:image'), ('name', 'twitter:image')):
+                self.assertEqual(self.meta(page, attr, key), f'{self.SITE}/{name}')
+            self.assertEqual((self.meta(page, 'property', 'og:image:width'), self.meta(page, 'property', 'og:image:height')), ('1200', '630'))
+        for name in ('og.png', 'og-es.png'):
+            with open(os.path.join(ROOT, 'src', name), 'rb') as f:
+                head = f.read(24)
+            self.assertEqual(head[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual((int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')), (1200, 630), name)
+
+    def test_descriptions_fit_in_search_results(self):
+        for path, (_, _, page) in self.pages.items():
+            self.assertLessEqual(len(self.meta(page, 'name', 'description')), 160, path)
+            self.assertLessEqual(len(re.search(r'<title>(.*?)</title>', page).group(1)), 70, path)
+
+    def test_faq_structured_data_matches_the_visible_questions(self):
+        from pipeline.pages import visible_faq
+        counts = set()
+        for path, (lang, about, page) in self.pages.items():
+            faq = [g for g in self.ld(page) if g['@type'] == 'FAQPage']
+            if not about:
+                self.assertEqual(faq, [], f'{path}: the FAQ is not on this page')
+                continue
+            shown = visible_faq(page, lang)
+            self.assertTrue(shown)
+            self.assertEqual([(q['name'], q['acceptedAnswer']['text']) for q in faq[0]['mainEntity']], shown, path)
+            self.assertEqual(faq[0]['inLanguage'], lang)
+            counts.add(len(shown))
+        self.assertEqual(len(counts), 1, 'English and Spanish FAQs differ in length')
+
+    def test_sitemap_lists_every_page_with_both_languages(self):
+        from xml.etree import ElementTree
+        from pipeline.pages import sitemap
+        root = ElementTree.fromstring(sitemap('https://example.org', '2026-01-01'))
+        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
+        self.assertEqual([u.text for u in root.findall('s:url/s:loc', ns)],
+                         ['https://example.org/', 'https://example.org/es/', 'https://example.org/about/', 'https://example.org/es/about/'])
+        for u in root.findall('s:url', ns):
+            self.assertEqual(len(u.findall('x:link', ns)), 3)
+
+    def test_llms_txt_links_are_absolute(self):
+        with open(os.path.join(ROOT, 'src', 'llms.txt'), encoding='utf-8') as f:
+            text = f.read()
+        self.assertTrue(text.startswith('# Living Dex Planner\n'))
+        for url in re.findall(r'https?://\S+', text):
+            self.assertTrue(url.startswith('https://'), url)
+        self.assertNotIn('?lang=', text)
+
+    def test_crawler_files_are_written_but_not_cached_offline(self):
+        """robots.txt and the rest are served, kept out of the offline cache, and a new day doesn't change the cache version."""
+        import contextlib
+        import datetime
+        import io
+        import tempfile
+        from unittest import mock
+        from pipeline import build_site
+        with tempfile.TemporaryDirectory() as tmp:
+            gen = os.path.join(tmp, 'gen')
+            for d in ('data', 'sprites'):
+                os.makedirs(os.path.join(gen, d))
+
+            def build(day):
+                out = os.path.join(tmp, 'site')
+                with mock.patch.object(build_site, 'date', mock.Mock(today=lambda: day)), contextlib.redirect_stdout(io.StringIO()):
+                    build_site.main([os.path.join(ROOT, 'src'), gen, out])
+                with open(os.path.join(out, 'sw.js'), encoding='utf-8') as f:
+                    sw = f.read()
+                with open(os.path.join(out, 'robots.txt'), encoding='utf-8') as f:
+                    self.assertIn('Sitemap: https://', f.read())
+                return sw
+
+            first = build(datetime.date(2026, 1, 1))
+            for path in ('es/', 'about/', 'es/about/'):
+                self.assertTrue(os.path.exists(os.path.join(tmp, 'site', path, 'index.html')), path)
+                self.assertIn(f'"{path}"', first)
+            for name in build_site.NOT_OFFLINE:
+                self.assertTrue(os.path.exists(os.path.join(tmp, 'site', name)), name)
+                self.assertNotIn(f'"{name}"', first)
+            self.assertEqual(first, build(datetime.date(2026, 1, 2)))
 
 
 if __name__ == '__main__':

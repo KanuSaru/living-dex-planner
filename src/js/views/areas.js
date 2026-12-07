@@ -1,6 +1,6 @@
 // Areas tab: every place with encounters, how many Pokémon you still need there, and its full table.
 import { t } from '../i18n.js';
-import { encounterTable, esc, gateNames, lockChip, lockFor, pips, spr } from '../dom.js';
+import { encounterTable, esc, ledeHTML, gateNames, lockChip, lockFor, pips, spr } from '../dom.js';
 
 export function areaTableHTML(ctx, areaId) {
   const rows = [...(ctx.areaSpecies.get(areaId) || [])].sort((x, y) => x.s.id - y.s.id || x.e.m.localeCompare(y.e.m));
@@ -33,5 +33,5 @@ export function list(ctx) {
 }
 
 export function render(ctx) {
-  return `<p class="lede">${esc(t('areas.lede'))}</p>` + toolbar(ctx) + `<div class="alist" id="alist">${list(ctx)}</div>`;
+  return `${ledeHTML(t('areas.lede.short'), t('areas.lede'))}` + toolbar(ctx) + `<div class="alist" id="alist">${list(ctx)}</div>`;
 }

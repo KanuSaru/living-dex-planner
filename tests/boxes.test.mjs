@@ -40,3 +40,19 @@ test('form slots follow their species and skip forms that cannot be boxed', () =
   const extra = data.forms.filter((f) => !f.def && !f.nobox).length;
   assert.equal(slots.length, 493 + extra);
 });
+
+test('the box arrows step to the next and previous box, and stop at both ends', async () => {
+  const { neighbor } = await import('../src/js/views/boxes.js');
+  const ctx = (boxCur, boxGaps = false, caught = []) => ({
+    data: loadGame('platinum'), state: {}, caught: new Set(caught), ui: { boxGaps },
+    gs: { scope: 'national', boxStart: 1, boxForms: false, boxCur },
+  });
+  assert.equal(neighbor(ctx(undefined), 1), 2);
+  assert.equal(neighbor(ctx(undefined), -1), null);
+  assert.equal(neighbor(ctx(5), 1), 6);
+  assert.equal(neighbor(ctx(5), -1), 4);
+  assert.equal(neighbor(ctx(17), 1), null);
+  // "Only boxes with gaps" skips a full box 2
+  const box2 = Array.from({ length: 30 }, (_, i) => String(31 + i));
+  assert.equal(neighbor(ctx(1, true, box2), 1), 3);
+});

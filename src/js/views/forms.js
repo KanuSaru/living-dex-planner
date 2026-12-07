@@ -1,6 +1,6 @@
 // Forms tab: alternate forms per species, with how to get each one.
 import { t } from '../i18n.js';
-import { boxBtn, esc, gameName, isLater, pips, sprAt } from '../dom.js';
+import { boxBtn, esc, ledeHTML, gameName, isLater, pips, sprAt } from '../dom.js';
 
 export function formCounts(ctx) {
   let a = 0, b = 0;
@@ -41,7 +41,7 @@ export function speciesForms(ctx, sid) {
 export function render(ctx) {
   const { T } = ctx;
   const { a, b } = formCounts(ctx);
-  let h = `<p class="lede">${esc(t('forms.lede'))}</p><p class="summary">${esc(t('forms.count', { a, b }))}</p>`;
+  let h = `${ledeHTML(t('forms.lede.short'), t('forms.lede'))}<p class="summary">${esc(t('forms.count', { a, b }))}</p>`;
   let any = false;
   for (const [sid, forms] of ctx.P.formsBySpecies) {
     const s = ctx.P.S.get(sid);

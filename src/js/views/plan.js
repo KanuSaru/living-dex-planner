@@ -1,6 +1,6 @@
 // Route plan tab: your-game settings, "catch right now", and the stage-by-stage plan.
 import { t } from '../i18n.js';
-import { esc, gameName, hasGate, hopsText, lockChip, lockFor, lockText, pips, sourceCtx, spr, sprAt } from '../dom.js';
+import { esc, gameName, hasGate, hopsText, ledeHTML, lockChip, lockFor, lockText, pips, sourceCtx, spr, sprAt } from '../dom.js';
 import { periodAt, weekdayAt } from '../planner.js';
 
 const STARTER_LABEL = ['plan.starter', 'plan.starter.kanto', 'plan.starter.hoenn'];
@@ -11,7 +11,12 @@ function settings(ctx) {
     return `<div class="panel settings"><h2 class="panel-h">${t('plan.home.title')}</h2><p class="note">${esc(t(ctx.M.sources.length ? 'plan.home.note' : 'plan.home.empty'))}</p>
       <div class="row-btns"><button class="btn small" data-action="menu-open">${t('menu.button')}</button></div></div>`;
   }
-  let h = `<div class="panel settings"><h2 class="panel-h">${t('plan.yourGame')}</h2><div class="fields">`;
+  // collapsed to a one-line summary once set; open the first time, until you close it
+  const starters = data.game.starterGroups.map((_, i) => gs.starters[i]).filter(Boolean).map((id) => T.species(id));
+  const isSet = starters.length || gs.progress != null;
+  if (ctx.ui.setupOpen === undefined) ctx.ui.setupOpen = !isSet;
+  const sum = isSet ? [...starters, ...(gs.progress != null ? [T.stage(gs.progress), T.stageTag(gs.progress)] : [])].join(' · ') : t('plan.setup.none');
+  let h = `<details class="panel settings" id="setup" ${ctx.ui.setupOpen ? 'open' : ''}><summary><h2 class="panel-h">${t('plan.yourGame')}</h2><span class="sum-val">${esc(sum)}</span><span class="sum-edit">${t('plan.setup.edit')}</span></summary><div class="fields">`;
   data.game.starterGroups.forEach((grp, i) => {
     h += `<label class="field"><span>${t(STARTER_LABEL[i] || 'plan.starter')}</span><select id="starter-${i}" data-action="starter" data-group="${i}">`;
     h += `<option value="">${t('plan.starter.none')}</option>`;
@@ -26,7 +31,7 @@ function settings(ctx) {
   h += `<label class="chk"><input type="checkbox" id="onlyNow" data-action="only-now" ${gs.onlyNow ? 'checked' : ''} ${gs.progress == null ? 'disabled' : ''}> ${t('plan.onlyNow')}</label>`;
   h += '</div>';
   if (gs.progress != null) h += gateList(ctx);
-  return h + '</div>';
+  return h + '</details>';
 }
 
 // field moves and key items, ticked from your badges; you can change any of them
@@ -177,7 +182,7 @@ export function render(ctx) {
   const { P, M, T, gs } = ctx;
   const game = T.game();
   const list = ctx.scopeList().filter((s) => !(ctx.state.hide && ctx.caught.has(String(s.id))));
-  let h = `<p class="lede">${esc(t('plan.lede'))}</p>` + settings(ctx) + nowSection(ctx) + legend(ctx);
+  let h = ledeHTML(t('plan.lede.short'), t('plan.lede')) + settings(ctx) + nowSection(ctx) + legend(ctx);
 
   if (gs.progress != null) {
     const left = ctx.scopeList().filter((s) => { const b = M.best(s.id); return !ctx.caught.has(String(s.id)) && b && (b.via || !b.o.ext); });

@@ -107,9 +107,16 @@ export function condCells(ctx, e) {
 
 export const lvText = (e) => (e.m === 'npc-trade' ? '—' : e.lv[0] === e.lv[1] ? e.lv[0] : `${e.lv[0]}–${e.lv[1]}`);
 
+// a tab's intro: one short line, with the full text behind More
+export function ledeHTML(short, long) {
+  return `<details class="lede"><summary><span>${esc(short)}</span> <span class="lede-t"><span class="more">${t('lede.more')}</span><span class="less">${t('lede.less')}</span></span></summary><p>${esc(long)}</p></details>`;
+}
+
+// each cell carries its column name (data-l), so narrow containers can show rows as stacked cards
 export function encounterTable(ctx, rows, { firstCol = 'pokemon' } = {}) {
   const P = ctx.P, T = ctx.T;
-  let h = `<div class="tablewrap"><table><thead><tr><th>${firstCol === 'pokemon' ? t('th.pokemon') : t('th.area')}</th><th>${t('th.how')}</th><th>${t('th.lv')}</th><th>${esc(ratesHeader(ctx))}</th><th>${firstCol === 'pokemon' ? t('th.cond') : t('th.cond.short')}</th></tr></thead><tbody>`;
+  const L = [firstCol === 'pokemon' ? t('th.pokemon') : t('th.area'), t('th.how'), t('th.lv'), ratesHeader(ctx), firstCol === 'pokemon' ? t('th.cond') : t('th.cond.short')].map(esc);
+  let h = `<div class="tablewrap"><table class="stack"><thead><tr>${L.map((l) => `<th>${l}</th>`).join('')}</tr></thead><tbody>`;
   for (const { s, e } of rows) {
     const a = P.A.get(e.a);
     const est = P.effStage(e);
@@ -122,7 +129,7 @@ export function encounterTable(ctx, rows, { firstCol = 'pokemon' } = {}) {
       first = `<div class="strong">${esc(T.loc(a.loc))}</div>${a.sub ? `<div class="note">${esc(T.areaSub(a))}</div>` : ''}<div>${pips(ctx, est)} <span class="stagelbl">${esc(T.stage(est))}</span></div>`;
     }
     const mst = (ctx.data.game.methodStage || {})[e.m] || 0;
-    h += `<tr class="${locked ? 'locked' : ''}"><td>${first}</td><td>${esc(T.method(e.m))}${gates.length ? `<div class="stagelbl gates">${esc(gateNames(gates))}</div>` : firstCol === 'pokemon' && mst > a.st ? `<div class="stagelbl">${esc(T.stage(mst))}</div>` : ''}</td><td class="num">${lvText(e)}</td><td>${chanceCells(ctx, e)}</td><td>${condCells(ctx, e)}</td></tr>`;
+    h += `<tr class="${locked ? 'locked' : ''}"><td class="first" data-l="${L[0]}">${first}</td><td data-l="${L[1]}">${esc(T.method(e.m))}${gates.length ? `<div class="stagelbl gates">${esc(gateNames(gates))}</div>` : firstCol === 'pokemon' && mst > a.st ? `<div class="stagelbl">${esc(T.stage(mst))}</div>` : ''}</td><td class="num" data-l="${L[2]}">${lvText(e)}</td><td data-l="${L[3]}">${chanceCells(ctx, e)}</td><td class="${(e.req || []).length || (e.ext || []).length || (e.sp || []).length ? '' : 'nocond'}" data-l="${L[4]}">${condCells(ctx, e)}</td></tr>`;
   }
   return h + '</tbody></table></div>';
 }

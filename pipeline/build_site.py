@@ -1,6 +1,8 @@
 """Assemble the deployable static website in site/.
 
-    site/index.html, css/, js/ (ES modules), icons/, manifest.webmanifest, sw.js
+    site/index.html, es/, about/, es/about/ (one page per address, see pages.py), css/, js/ (ES modules), icons/,
+    manifest.webmanifest, sw.js
+    site/og.png, og-es.png (link previews, drawn by tools/og/make_og.mjs), llms.txt, robots.txt, sitemap.xml
     site/data/<game>.json, index.json, availability.json
     site/sprites/<set>.webp
 
@@ -11,8 +13,11 @@ import json
 import os
 import shutil
 import sys
+from datetime import date
 
 from PIL import Image, ImageDraw
+
+from pipeline.pages import PAGES, render_page, sitemap
 
 
 def _text(path):
@@ -25,7 +30,7 @@ def _bytes(path):
         return f.read()
 
 
-ICON_BG, ICON_FG = (27, 30, 44, 255), (226, 179, 84, 255)
+ICON_BG, ICON_FG = (220, 10, 45, 255), (255, 255, 255, 255)
 
 
 def draw_icon(size, path, maskable=False):
@@ -51,6 +56,18 @@ def draw_icon(size, path, maskable=False):
     im.save(path)
 
 
+# The public address. robots.txt and sitemap.xml need it in full; index.html and llms.txt spell it out too.
+SITE = os.environ.get('SITE_URL', 'https://dex.erickdonado.com').rstrip('/')
+# Files for crawlers and link previews: served, but not cached for offline use.
+NOT_OFFLINE = ('og.png', 'og-es.png', 'llms.txt', 'robots.txt', 'sitemap.xml')
+
+ROBOTS = '''# Everything is public, for search engines and AI assistants alike. A summary for AI assistants: /llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: {site}/sitemap.xml
+'''
+
 MANIFEST = {
     'name': 'Living Dex Planner',
     'short_name': 'Living Dex',
@@ -58,8 +75,8 @@ MANIFEST = {
     'start_url': './',
     'scope': './',
     'display': 'standalone',
-    'background_color': '#13121b',
-    'theme_color': '#13121b',
+    'background_color': '#f4f1f1',
+    'theme_color': '#ffffff',
     'icons': [
         {'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
         {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
@@ -74,10 +91,21 @@ def main(argv):
     if os.path.exists(out):
         shutil.rmtree(out)
     os.makedirs(out)
-    shutil.copy(os.path.join(src, 'index.html'), os.path.join(out, 'index.html'))
+    page = _text(os.path.join(src, 'index.html'))
+    for path, lang, about in PAGES:
+        os.makedirs(os.path.join(out, path), exist_ok=True)
+        with open(os.path.join(out, path, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(render_page(page, path, lang, about, SITE))
     shutil.copytree(os.path.join(src, 'css'), os.path.join(out, 'css'))
     shutil.copytree(os.path.join(src, 'js'), os.path.join(out, 'js'))
     shutil.copytree(os.path.join(src, 'icons'), os.path.join(out, 'icons'))
+    for name in ('og.png', 'og-es.png'):
+        shutil.copy(os.path.join(src, name), os.path.join(out, name))
+    shutil.copy(os.path.join(src, 'llms.txt'), os.path.join(out, 'llms.txt'))
+    with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(ROBOTS.format(site=SITE))
+    with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(sitemap(SITE, date.today().isoformat()))
     draw_icon(192, os.path.join(out, 'icons', 'icon-192.png'))
     draw_icon(512, os.path.join(out, 'icons', 'icon-512.png'))
     draw_icon(512, os.path.join(out, 'icons', 'icon-maskable-512.png'), maskable=True)
@@ -92,7 +120,8 @@ def main(argv):
         for n in sorted(names):
             p = os.path.join(dirpath, n)
             rel = os.path.relpath(p, out).replace(os.sep, '/')
-            if rel in ('.nojekyll', 'sw.js'):
+            # the crawler files stay out of the offline cache and its version (sitemap.xml changes every day)
+            if rel in ('.nojekyll', 'sw.js') or rel in NOT_OFFLINE:
                 continue
             files.append(rel)
             digest.update(rel.encode())
@@ -100,7 +129,9 @@ def main(argv):
     files.sort()
     # precache the app itself; each game's data and sprite sheet are cached the first time you open that game
     per_game = lambda f: f.startswith('sprites/') or (f.startswith('data/') and f not in ('data/index.json', 'data/availability.json'))  # noqa: E731
-    precache = ['./'] + [f for f in files if not per_game(f)]
+    # each page by its address (es/ rather than es/index.html), as the browser asks for it
+    pages = [p for p, _, _ in PAGES if p]
+    precache = ['./'] + pages + [f for f in files if not per_game(f) and f not in NOT_OFFLINE]
     sw = _text(os.path.join(src, 'sw.js'))
     sw = sw.replace('__VERSION__', digest.hexdigest()[:12]).replace('__PRECACHE__', json.dumps(precache, indent=1))
     with open(os.path.join(out, 'sw.js'), 'w', encoding='utf-8') as f:

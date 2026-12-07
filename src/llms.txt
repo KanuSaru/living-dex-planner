@@ -1,0 +1,35 @@
+# Living Dex Planner
+
+> A free web app that plans a living dex (one of every Pokémon kept in your boxes at the same time) in any main Pokémon game from Red and Blue to Black 2 and White 2, or in Pokémon HOME. It reads every encounter in PokéAPI and picks the earliest way to get each Pokémon: catch it, evolve it or breed it, across the games the player owns. English and Spanish. Unofficial, non-commercial fan project.
+
+- App: https://dex.erickdonado.com/ (English) and https://dex.erickdonado.com/es/ (Spanish)
+- About and FAQ: https://dex.erickdonado.com/about/ and https://dex.erickdonado.com/es/about/
+- Source code: https://github.com/KanuSaru/living-dex-planner
+- Author: Erick Donado (Kanu), https://erickdonado.com/
+
+## What it does
+
+- Route plan: catches grouped by place in story order, with how many copies to catch ("×3" means catch three and evolve the extras). Gift Pokémon you can only get once are planned with breeding for the rest of the family; Gen 1, which has no eggs, sends them to the player's other games instead.
+- Story progress: the player picks their badge count to see what they can get now; field moves (Surf, Cut, Rock Smash…) and key items (rods, Poké Radar…) are ticked from the badges and can be changed.
+- Catch right now: what can be caught at this moment, from the device clock and each game's rules: morning, day and night in Gen 2 and Gen 4, the four seasons in Gen 5, and weekday events such as Friday Lapras and the Bug-Catching Contest.
+- PC boxes: every Pokémon's box, row and column in dex order, 20 per box in Gen 1 and 2 and 30 (6 × 5) from Gen 3 and in HOME, with optional form slots.
+- Transfer chain: Pokémon missing from the main game are planned in the player's other games and moved the way the games allow: trades within a generation, the Time Capsule between Gen 1 and Gen 2 (only the first 151 go back), Pal Park from Gen 3 to Gen 4, Poké Transfer from Gen 4 to Gen 5, and Poké Transporter and Pokémon Bank to Pokémon HOME. Each step says what it needs (two systems, a DS with a GBA slot, a 3DS, the National Dex, the Hall of Fame).
+- Pokédex, places and forms: every encounter with levels and encounter rates, every evolution family, and alternate forms (Unown, Burmy and Wormadam, Shellos and Gastrodon, Rotom, Giratina, Shaymin, Deoxys, Arceus, Spiky-eared Pichu, Basculin, Deerling and Sawsbuck, the Forces of Nature, Kyurem, Keldeo, Genesect).
+- Progress is saved in the browser only. A short sync code, link or file moves it to another device. The site works offline once loaded and can be installed as an app.
+
+## Games
+
+- Gen 1: Red, Blue, Yellow
+- Gen 2: Gold, Silver, Crystal
+- Gen 3: Ruby, Sapphire, Emerald, FireRed, LeafGreen
+- Gen 4: Diamond, Pearl, Platinum, HeartGold, SoulSilver
+- Gen 5: Black, White, Black 2, White 2
+- Pokémon HOME: a full National Dex of 1,025 species
+
+Gen 6 and later games (X and Y onward) are not planned yet, so in HOME the species from #650 on are listed as not obtainable with the player's games. Events, the Pokéwalker, Pokémon Dream Radar and Colosseum/XD are listed as requirements rather than planned.
+
+## Data and limits
+
+- Encounter data comes from PokéAPI (https://pokeapi.co/), sprites from PokeAPI/sprites, and Spanish place names follow the Spanish (Spain) releases, checked against WikiDex.
+- Story stages ("about how many badges you need") are estimates. Some encounter data in PokéAPI may be incomplete.
+- Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.

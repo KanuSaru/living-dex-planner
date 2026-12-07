@@ -62,10 +62,10 @@ export function render(ctx) {
   if (!s) return '';
   const m = ctx.M.best(s.id);
   const b = m && !m.via ? m.o : P.best(s.id);
-  const regional = s.rd != null && data.game.regionalSize < data.game.natMax ? `${esc(t('scope.regional', { region: t(`region.${data.game.region}`), n: '' }).trim().toUpperCase())} #${pad3(s.rd)} · ` : '';
-  let h = `<div class="d-in"><div class="d-head">${spr(ctx, s.id)}<div class="d-title"><div class="no">${regional}${esc(t('scope.national', { n: '' }).trim().toUpperCase())} #${pad3(s.id)}</div><h2>${esc(T.species(s))}</h2><div class="types">${s.ty.map((ty) => `<span class="type" style="--tc:${TYPE_COLOR[ty] || '#999'}">${esc(T.type(ty))}</span>`).join('')}</div></div><button class="btn ghost" data-action="close">${t('detail.close')}</button></div>`;
+  const regional = s.rd != null && data.game.regionalSize < data.game.natMax ? `${esc(t('scope.regional', { region: t(`region.${data.game.region}`), n: '' }).trim())} #${pad3(s.rd)} · ` : '';
+  let h = `<div class="d-in"><div class="d-head" style="--tc:${TYPE_COLOR[s.ty[0]] || '#999'}">${spr(ctx, s.id)}<div class="d-title"><div class="no">${regional}${esc(t('scope.national', { n: '' }).trim())} #${pad3(s.id)}</div><h2 tabindex="-1">${esc(T.species(s))}</h2><div class="types">${s.ty.map((ty) => `<span class="type" style="--tc:${TYPE_COLOR[ty] || '#999'}">${esc(T.type(ty))}</span>`).join('')}</div></div><button class="btn ghost" data-action="close">${t('detail.close')}</button></div>`;
   const pos = positionFor(ctx, s.id);
-  h += `<div class="d-actions">${boxBtn(ctx, s.id, T.species(s), true)}${statusChip(ctx, s)}${pos ? `<span class="note boxpos">${esc(t('detail.position', pos))}</span>` : ''}</div>`;
+  h += `<div class="d-actions">${boxBtn(ctx, s.id, T.species(s), true)}${statusChip(ctx, s)}${pos ? `<button class="linkish boxpos" data-action="goto-box" data-key="${s.id}">${esc(t('detail.position', pos))} ›</button>` : ''}</div>`;
   let srcTable = '';
   if (m && m.via) {
     const sc = sourceCtx(ctx, m.src);
