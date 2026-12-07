@@ -349,9 +349,16 @@ function renderMenu() {
 // ------------------------------------------------------------------- dialogs
 function openMenu(first = false, opener = null) {
   menuDraft = { main: state.game, owned: new Set((state.owned || []).filter((id) => id !== state.game)),
-    trade: !!state.hw.trade, gba: !!state.hw.gba, bank: !!state.hw.bank, vc: !!state.hw.vc, first };
+    trade: !!state.hw.trade, gba: !!state.hw.gba, bank: !!state.hw.bank, vc: !!state.hw.vc, first, step: 0 };
   renderMenu();
   openDialog($('games'), opener);
+}
+// Next and Back: show another step from its top, with the focus on its heading
+function menuStep(delta) {
+  menuDraft.step = Math.min(Math.max(menuDraft.step + delta, 0), 2);
+  $('games').classList.add('again'); // no pop-in animation between steps
+  $('games').innerHTML = Games.render(index, menuDraft);
+  $('menu-step-h')?.focus();
 }
 function closeMenu() {
   menuDraft = null; renderMenu(); closeDialog($('games'));
@@ -493,6 +500,9 @@ document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-action]');
   if (el && el.dataset.action === 'menu-save') { saveMenu(); return; }
   if (el && el.dataset.action === 'menu-close') { closeMenu(); return; }
+  // Next and Back sit where the next step's buttons appear: a double-click counts once, so it can't skip a step
+  if (el && el.dataset.action === 'menu-next') { if (ev.detail < 2) menuStep(1); return; }
+  if (el && el.dataset.action === 'menu-back') { if (ev.detail < 2) menuStep(-1); return; }
   if (el && el.dataset.action === 'menu-open') { openMenu(false, el); return; }
   if (el && el.dataset.action === 'undo') { runUndo(); return; }
   if (ev.target.id === 'skip') { ev.preventDefault(); $('tabs-body').focus(); return; }

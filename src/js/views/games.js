@@ -10,7 +10,8 @@ const CONSOLES = [
   { key: 'ds', gens: [4, 5] },
 ];
 
-// draft: { main, owned: Set, trade, gba, bank, vc, first }
+// draft: { main, owned: Set, trade, gba, bank, vc, first, step }
+// three steps, one at a time: main game, other games, consoles
 export function render(index, draft) {
   const games = index.games.filter((g) => g.main);
   const card = (g, type) => {
@@ -32,15 +33,24 @@ export function render(index, draft) {
     return list.length ? `<p class="note" id="con-${c.key}">${t(`menu.${c.key}`)}</p><div class="gcards" role="group" aria-labelledby="con-${c.key}">${list.map((g) => card(g, 'checkbox')).join('')}</div>` : '';
   }).join('');
   const hw = (key) => `<label class="chk"><input type="checkbox" id="hw-${key}" data-action="menu-hw" data-hw="${key}" ${draft[key] ? 'checked' : ''}> ${t(`menu.hw.${key}`)}</label>`;
+  const steps = [
+    () => `<p class="note">${esc(t('menu.lede'))}</p>${head('menu.main')}${mains}`,
+    () => `${head('menu.own')}${owned}`,
+    () => `${head('menu.hw')}<div class="menu-hw">${['trade', 'gba', 'bank', 'vc'].map(hw).join('')}</div>`,
+  ];
+  const step = Math.min(Math.max(draft.step || 0, 0), steps.length - 1);
+  const last = step === steps.length - 1;
+  // the step's heading takes the focus when the step changes, so a screen reader reads where you are
+  function head(key) { return `<h3 class="menu-h" id="menu-step-h" tabindex="-1">${t(key)}</h3>`; }
   return `<div class="sheet-in wide" role="dialog" aria-modal="true" aria-labelledby="games-title">
     <div class="d-head simple"><h2 id="games-title">${t('menu.title')}</h2>${draft.first ? '' : `<button class="btn ghost" data-action="menu-close">${t('menu.cancel')}</button>`}</div>
-    <p class="note">${esc(t('menu.lede'))}</p>
-    <h3 class="menu-h">${t('menu.main')}</h3>
-    ${mains}
-    <h3 class="menu-h">${t('menu.own')}</h3>
-    ${owned}
-    <h3 class="menu-h">${t('menu.hw')}</h3>
-    <div class="menu-hw">${['trade', 'gba', 'bank', 'vc'].map(hw).join('')}</div>
-    <div class="row-btns end"><button class="btn primary" data-action="menu-save">${draft.first ? t('menu.start') : t('menu.save')}</button></div>
+    <p class="menu-step">${t('menu.step', { n: step + 1, total: steps.length })}</p>
+    ${steps[step]()}
+    <div class="row-btns end">
+      ${step > 0 ? `<button class="btn back" data-action="menu-back"><span aria-hidden="true">←</span> ${t('menu.back')}</button>` : ''}
+      ${last
+    ? `<button class="btn primary" data-action="menu-save">${draft.first ? t('menu.start') : t('menu.save')}</button>`
+    : `<button class="btn primary" data-action="menu-next">${t('menu.next')} <span aria-hidden="true">→</span></button>`}
+    </div>
   </div>`;
 }

@@ -79,14 +79,14 @@ export function closeDialog(el, { restore = true } = {}) {
   else if (!focusBySelector(d.sel, d.nth)) document.getElementById('tabs-body')?.focus({ preventScroll: true });
 }
 
-// keep Tab inside the topmost modal dialog
+// keep Tab inside the topmost modal dialog (Shift+Tab from the first control, or from a heading before it, wraps to the last)
 export function trapTab(ev) {
   const top = stack.findLast((d) => d.modal);
   if (ev.key !== 'Tab' || !top) return;
   const list = focusables(top.el);
   if (!list.length) return;
   const first = list[0], last = list[list.length - 1];
-  if (!top.el.contains(document.activeElement)) { ev.preventDefault(); first.focus(); } else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); } else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  if (!top.el.contains(document.activeElement)) { ev.preventDefault(); first.focus(); } else if (ev.shiftKey && (document.activeElement === first || (first.compareDocumentPosition(document.activeElement) & Node.DOCUMENT_POSITION_PRECEDING))) { ev.preventDefault(); last.focus(); } else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
 }
 
 // --------------------------------------------------------------------- toast

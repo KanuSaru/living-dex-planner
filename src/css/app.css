@@ -432,6 +432,9 @@ html:not(.js) .about-back { display: none; }
 /* my games menu and other-game sources */
 .sheet-in.wide { width: min(760px, 100%); }
 .menu-h { margin: 18px 0 8px; }
+.menu-h:focus { outline: none; }
+.menu-step { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.row-btns .back { margin-right: auto; }
 .gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 6px; }
 .gcard { position: relative; display: grid; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; transition: border-color .15s, background-color .15s; }
 .gcard:hover { border-color: var(--line-2); }
