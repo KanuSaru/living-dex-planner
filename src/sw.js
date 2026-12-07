@@ -21,6 +21,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // the files for crawlers and link previews are not part of the app: always fetch them fresh
+  if (url.origin === self.location.origin && /\/(og(-es)?\.png|llms\.txt|robots\.txt|sitemap\.xml)$/.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
     // cache first: every file is versioned by the cache name
     event.respondWith(

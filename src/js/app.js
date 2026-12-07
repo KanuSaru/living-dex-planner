@@ -311,6 +311,7 @@ function showRoute(was) {
   if (!ctx) return;
   if (route.lang !== getLang()) { state.lang = route.lang; setLang(route.lang); save(); renderAll(); }
   syncCanonical();
+  if (route.about && ctx.current != null) { ctx.current = null; renderDetail(); } // its sheet would cover About
   renderAbout();
   if (was.about === route.about) return;
   if (route.about) { window.scrollTo(0, 0); $(`about-${getLang()}`)?.focus({ preventScroll: true }); return; }
@@ -437,7 +438,7 @@ function boxGo(n, { focus = false } = {}) {
   if (focus) $('tabs-body').querySelector('.slot[tabindex="0"]')?.focus();
 }
 function selectTab(k, { focus = false } = {}) {
-  if (route.about) { go({ about: false }); window.scrollTo(0, 0); }
+  if (route.about) { aboutFrom = `#tab-${ctx.tabs.includes(k) ? k : 'plan'}`; closeAbout(); window.scrollTo(0, 0); }
   state.tab = ctx.tabs.includes(k) ? k : 'plan';
   save();
   renderHeader(); renderTab();
@@ -495,14 +496,16 @@ document.addEventListener('click', async (ev) => {
   if (el && el.dataset.action === 'menu-open') { openMenu(false, el); return; }
   if (el && el.dataset.action === 'undo') { runUndo(); return; }
   if (ev.target.id === 'skip') { ev.preventDefault(); $('tabs-body').focus(); return; }
-  if (el && el.dataset.action === 'about-open') {
+  const plain = !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button);
+  if (el && el.dataset.action === 'about-open' && plain) {
     ev.preventDefault();
     if (ctx && ctx.ui.prefsOpen) closePrefs();
     aboutFrom = selectorFor(document.activeElement === document.body ? el : document.activeElement);
     if (!route.about) go({ about: true }, { push: true });
     return;
   }
-  if (el && el.dataset.action === 'about-close') { ev.preventDefault(); closeAbout(); return; }
+  if (el && el.dataset.action === 'about-close' && plain) { ev.preventDefault(); closeAbout(); return; }
+  if (el && (el.dataset.action === 'about-open' || el.dataset.action === 'about-close')) return;
   if (!el && ev.target.id === 'games' && menuDraft && !menuDraft.first) { closeMenu(); return; }
   if (!el || !ctx) {
     if (ev.target.id === 'scrim' && ctx) closeDetail();
@@ -549,7 +552,7 @@ document.addEventListener('click', async (ev) => {
     }
     case 'sync-close': closeSync(); break;
     case 'sync-copy': copyText($('sync-code').value, el); break;
-    case 'sync-copy-link': copyText(`${location.origin}${location.pathname}#import=${$('sync-code').value}`, el); break;
+    case 'sync-copy-link': copyText(`${location.origin}${EMBEDDED ? location.pathname : pathFor({ lang: getLang(), about: false })}#import=${$('sync-code').value}`, el); break;
     case 'sync-export': exportFile(); break;
     case 'sync-merge': case 'sync-replace': applyCode($('sync-paste').value, a === 'sync-replace' ? 'replace' : 'merge'); break;
     case 'install':
