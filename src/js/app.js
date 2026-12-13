@@ -80,7 +80,7 @@ let route = EMBEDDED ? { lang: state.lang, about: false } : readRoute();
 if (!EMBEDDED) {
   // on arrival a visitor goes to their language (the one saved, first taken from the browser); crawlers keep the
   // address, as Google renders pages with an English browser
-  if (route.lang !== state.lang && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+  if (route.lang !== state.lang && !/bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) {
     route.lang = state.lang;
     history.replaceState(history.state, '', pathFor(route) + location.search + location.hash);
     syncCanonical();
