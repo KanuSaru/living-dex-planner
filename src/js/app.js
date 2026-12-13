@@ -78,9 +78,10 @@ function syncCanonical() {
 }
 let route = EMBEDDED ? { lang: state.lang, about: false } : readRoute();
 if (!EMBEDDED) {
-  // the address picks the language; on the English root, someone who chose Spanish before goes to /es/
-  if (route.lang === 'en' && state.lang === 'es') {
-    route.lang = 'es';
+  // on arrival a visitor goes to their language (the one saved, first taken from the browser); crawlers keep the
+  // address, as Google renders pages with an English browser
+  if (route.lang !== state.lang && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+    route.lang = state.lang;
     history.replaceState(history.state, '', pathFor(route) + location.search + location.hash);
     syncCanonical();
   }

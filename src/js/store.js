@@ -9,7 +9,11 @@ function read(key) {
 }
 
 export function defaultLang() {
-  try { return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'; } catch { return 'en'; }
+  // the browser's first language that is Spanish or English; English when it lists neither
+  try {
+    const codes = (navigator.languages?.length ? navigator.languages : [navigator.language || '']).map((c) => c.slice(0, 2).toLowerCase());
+    return codes.find((c) => c === 'es' || c === 'en') || 'en';
+  } catch { return 'en'; }
 }
 
 // trade: two systems of the same kind; gba: a DS with a GBA slot (Pal Park, dual-slot);

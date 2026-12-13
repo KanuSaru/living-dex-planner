@@ -57,7 +57,7 @@ python3 -m http.server -d site 8000   # preview at http://localhost:8000
 
 The included GitHub Actions workflow builds, tests and publishes to GitHub Pages on every push to `main`, and once a month. Pull requests only build and test. In the repository, **Settings → Pages → Source** must be **GitHub Actions**.
 
-The site lives at https://dex.erickdonado.com/ (English) and https://dex.erickdonado.com/es/ (Spanish), with About at `/about/` and `/es/about/`. The app moves between these without reloading, and someone who picked Spanish is taken from `/` to `/es/`. The build also writes `robots.txt` and `sitemap.xml` for that address; set `SITE_URL` to build for another one, and change the absolute addresses in `src/index.html` and `src/llms.txt` to match.
+The site lives at https://dex.erickdonado.com/ (English) and https://dex.erickdonado.com/es/ (Spanish), with About at `/about/` and `/es/about/`. The app moves between these without reloading. On arrival a visitor is taken to their language: the one they picked before, else their browser's first of Spanish and English, else English; crawlers keep the address. The build also writes `robots.txt` and `sitemap.xml` for that address; set `SITE_URL` to build for another one, and change the absolute addresses in `src/index.html` and `src/llms.txt` to match.
 
 To redraw the link-preview image after a design change, run `./build.sh` once (for the sprites), then `node tools/og/make_og.mjs` (needs internet for the fonts) and commit `src/og.png` and `src/og-es.png`. Link previews are cached by each app: check a new one with the platforms' preview debuggers.
 
